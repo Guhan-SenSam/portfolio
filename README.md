@@ -18,7 +18,7 @@ Set `HOST=<address>` to serve on another interface, and `ALLOWED_HOST=<name>` if
 
 ## Deploying
 
-The site is hosted on Cloudflare Workers as static assets (`wrangler.jsonc`): every file in `dist/` is served as it is and no Worker code runs. `npm run deploy` fetches the live figures, builds and runs `wrangler deploy`; it needs a Cloudflare login (`npx wrangler login`). If the live-data fetch fails, the committed figures in `src/data/github.json` and `src/data/wakatime.json` are deployed. Nothing deploys by itself on a push.
+The site is hosted on Cloudflare Workers as static assets (`wrangler.jsonc`): every file in `dist/` is served as it is and no Worker code runs. `npm run deploy` fetches the live figures, builds and runs `wrangler deploy`; it needs a Cloudflare login (`npx wrangler login`). If the live-data fetch fails, the committed figures in `src/data/github.json` and `src/data/wakatime.json` are deployed. A push to `main` runs `.github/workflows/deploy.yml`: `npm test`, then `npm run release` and `wrangler deploy`, using the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Pull requests run the tests only.
 
 ## Changing content
 

@@ -5,7 +5,8 @@
   "compatibility_date": "2026-11-01",
   // Cloudflare creates the DNS records and certificates for these.
   "routes": [
-    { "pattern": "guhansensam.com", "custom_domain": true }
+    { "pattern": "guhansensam.com", "custom_domain": true },
+    { "pattern": "www.guhansensam.com", "custom_domain": true }
   ],
   "workers_dev": false,
   "preview_urls": false,

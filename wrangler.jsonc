@@ -1,0 +1,19 @@
+{
+  // Static site on Cloudflare Workers: every file in dist/ is served as an asset, no Worker code runs.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "guhansensam-portfolio",
+  "compatibility_date": "2026-11-01",
+  // Cloudflare creates the DNS records and certificates for these.
+  "routes": [
+    { "pattern": "guhansensam.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // /projects/x serves dist/projects/x.html; a trailing slash redirects to the bare path.
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths get dist/404.html with status 404.
+    "not_found_handling": "404-page"
+  }
+}

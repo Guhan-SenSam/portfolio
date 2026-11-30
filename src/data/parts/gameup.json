@@ -1,0 +1,8 @@
+[
+  { "id": "1", "partNo": "GUP-01", "name": "iPhone", "note": "iOS build of the app", "qty": "1" },
+  { "id": "2", "partNo": "GUP-02", "name": "Android phone", "note": "Android build of the app", "qty": "1" },
+  { "id": "3", "partNo": "GUP-03", "name": "Ranking board", "note": "Real-time ranking", "qty": "1" },
+  { "id": "4", "partNo": "GUP-04", "name": "Live chat", "note": "Chat between players", "qty": "1" },
+  { "id": "5", "partNo": "GUP-05", "name": "Real-time link", "note": "Keeps both phones in step", "qty": "1" },
+  { "id": "6", "partNo": "GUP-06", "name": "Native module", "note": "Custom native code", "qty": "1" }
+]

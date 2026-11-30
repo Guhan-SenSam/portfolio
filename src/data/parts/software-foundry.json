@@ -1,0 +1,9 @@
+[
+  { "id": "1", "partNo": "SWF-01", "name": "Orchestrator", "note": "Designs with you, writes the contracts", "qty": "1" },
+  { "id": "2", "partNo": "SWF-02", "name": "Debate panel", "note": "Other providers, different personas", "qty": "1" },
+  { "id": "3", "partNo": "SWF-03", "name": "Thread masters", "note": "One per parallel build thread", "qty": "1" },
+  { "id": "4", "partNo": "SWF-04", "name": "Workers", "note": "Cheap, building in parallel", "qty": "1" },
+  { "id": "5", "partNo": "SWF-05", "name": "Reviewer", "note": "Never the provider that built it", "qty": "1" },
+  { "id": "6", "partNo": "SWF-06", "name": "Running product", "note": "Evidence for the review", "qty": "1" },
+  { "id": "7", "partNo": "SWF-07", "name": "Issue tracker", "note": "Agents write to it", "qty": "1" }
+]

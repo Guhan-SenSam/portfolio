@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "partNo": "WLK-01",
+    "name": "Walking pad",
+    "note": "Sperax pad, no account needed",
+    "qty": "1"
+  },
+  {
+    "id": "2",
+    "partNo": "WLK-02",
+    "name": "Belt",
+    "note": "Walking surface",
+    "qty": "1"
+  },
+  {
+    "id": "3",
+    "partNo": "WLK-03",
+    "name": "Console",
+    "note": "The pad's own controls",
+    "qty": "1"
+  },
+  {
+    "id": "4",
+    "partNo": "WLK-04",
+    "name": "Phone, sperax-walkpad",
+    "note": "Start, pause, speed, live stats",
+    "qty": "1"
+  },
+  {
+    "id": "5",
+    "partNo": "WLK-05",
+    "name": "Bluetooth link",
+    "note": "Direct to the pad, no server",
+    "qty": "1"
+  },
+  {
+    "id": "6",
+    "partNo": "WLK-06",
+    "name": "Health Connect",
+    "note": "Steps, distance, calories synced",
+    "qty": "1"
+  }
+]

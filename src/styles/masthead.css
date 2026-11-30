@@ -1,0 +1,14 @@
+.mast {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 40px;
+  padding: 26px var(--pad) 30px; color: var(--ink);
+}
+.logo { text-decoration: none; line-height: 1; }
+.logo b { display: block; font-weight: 850; font-variation-settings: "wdth" 125; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.01em; }
+.logo b span { color: var(--red); }
+.mast nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 600; font-size: 16px; }
+.mast nav a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+.mast nav a:hover { color: var(--ink); border-bottom-color: var(--red); }
+@media (max-width: 720px) {
+  .mast { padding: 20px var(--pad) 22px; }
+  .mast nav { gap: 4px 18px; font-size: 15px; }
+}

@@ -129,4 +129,16 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-.idea
+
+# Local scratch and capture output
+.work/
+.captures/
+.idea/
+
+# Astro
+.astro/
+
+__pycache__/
+
+# Cloudflare local state
+.wrangler/

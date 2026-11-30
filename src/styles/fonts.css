@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Archivo Variable";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013, U+2014, U+2019, U+201C, U+201D, U+2026;
+}
+@font-face {
+  font-family: "Overpass Mono Variable";
+  src: url("/fonts/overpass-mono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+2013, U+2014, U+2019, U+201C, U+201D, U+2026;
+}

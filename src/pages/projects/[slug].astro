@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Sheet from "../../components/Sheet";
+import SheetHead from "../../components/SheetHead";
+import Figure from "../../components/Figure";
+import PartsTable from "../../components/PartsTable";
+import Specs from "../../components/Specs";
+import Steps from "../../components/Steps";
+import { partsFor } from "../../lib/parts";
+import { findProject, writeUpOrder } from "../../lib/projects";
+import { SITE, repoUrl } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("projects");
+  const order = writeUpOrder(entries.map((e) => e.id));
+  return entries.map((entry) => {
+    const found = findProject(entry.id);
+    if (!found) throw new Error(`content/projects/${entry.id}.md has no entry in tinkering or shipped`);
+    if (!found.facts.line || !found.facts.year) throw new Error(`${entry.id}: a write-up needs line and year`);
+    const next = order[(order.indexOf(entry.id) + 1) % order.length];
+    return { params: { slug: entry.id }, props: { entry, sheet: found.sheet, facts: found.facts, next } };
+  });
+}
+
+const { entry, sheet, facts, next } = Astro.props;
+const slug = entry.id;
+const { figure, specs, steps, site } = entry.data;
+const { Content } = await render(entry);
+const code = sheet === "tinkering" ? "T-1" : "S-1";
+const view = figure.endsWith("-exploded") ? "exploded view" : "general arrangement";
+const specItems = [
+  ...(facts.language ? [{ label: "Language", value: facts.language }] : []),
+  ...(facts.year ? [{ label: "Year", value: String(facts.year) }] : []),
+  ...specs,
+];
+const nextName = findProject(next)?.facts.name ?? next;
+---
+<Base page="writeup" title={`${facts.name} — Guhan SenSam`} description={facts.line!} canonical={`${SITE.url}/projects/${slug}`} currentTab={sheet}>
+  <Sheet id="figure" headingId="h-p" linked bodyClassName="ph" bar={{ label: "Fig. 1", title: `${facts.name}, ${view}`, code: `${code}.2` }}>
+    <Figure name={figure} />
+    <div>
+      <a class="back" href={"/#" + slug}>Back to sheet {code}</a>
+      <h1 id="h-p">{facts.name}</h1>
+      <p class="lede">{facts.line}</p>
+      <PartsTable caption="Parts list — Fig. 1" descHead="Description" rows={partsFor(figure)} />
+    </div>
+    <div class="prose">
+      <Content />
+      {facts.repo && <a class="go" href={repoUrl(facts.repo)}>Source</a>}
+      {site && <a class="go" href={site}>Site</a>}
+      {next !== slug && <a class="go" href={`/projects/${next}`}>Next part: {nextName}</a>}
+    </div>
+  </Sheet>
+  <Sheet id="specs" headingId="h-spec" bar={{ label: "Schedule 1", title: "Specifications", code: `${code}.3` }}>
+    <SheetHead id="h-spec" title="Specifications." />
+    <Specs items={specItems} />
+  </Sheet>
+  <Sheet id="procedure" headingId="h-op" bar={{ label: "Schedule 2", title: "Operating procedure", code: `${code}.4` }}>
+    <SheetHead id="h-op" title="Operating procedure." />
+    <Steps steps={steps} />
+  </Sheet>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Sheet from "../components/Sheet";
+---
+<Base page="404" title="Part not found — Guhan SenSam" description="This page is not on the parts list.">
+  <Sheet id="missing" headingId="h-404" bodyClassName="nf" bar={{ label: "Part not found", title: "", code: "404" }}>
+    <h1 id="h-404" class="head-row">No such part.</h1>
+    <p class="lede">Nothing with that number is on the parts list.</p>
+    <a class="go" href="/">Back to the parts list</a>
+  </Sheet>
+</Base>

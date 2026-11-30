@@ -1,0 +1,37 @@
+[
+  {
+    "id": "1",
+    "partNo": "TER-01",
+    "name": "Session window",
+    "note": "The Claude Code conversation",
+    "qty": "1"
+  },
+  {
+    "id": "2",
+    "partNo": "TER-02",
+    "name": "Pixel world",
+    "note": "Valley behind the conversation",
+    "qty": "1"
+  },
+  {
+    "id": "3",
+    "partNo": "TER-03",
+    "name": "Storm, while working",
+    "note": "Rain and lightning as Claude works",
+    "qty": "1"
+  },
+  {
+    "id": "4",
+    "partNo": "TER-04",
+    "name": "Context, era gauge",
+    "note": "Era advances as context fills",
+    "qty": "1"
+  },
+  {
+    "id": "5",
+    "partNo": "TER-05",
+    "name": "System monitor",
+    "note": "CPU, RAM and GPU meters",
+    "qty": "1"
+  }
+]

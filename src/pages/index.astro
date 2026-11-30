@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+import { getCollection } from "astro:content";
+import { person } from "../data/person";
+import { tinkering } from "../data/tinkering";
+import { shipped } from "../data/shipped";
+import { research } from "../data/research";
+import { work, study, awards, club } from "../data/record";
+import { partsFor } from "../lib/parts";
+import { liveFigures, dated, datedAt } from "../lib/live";
+import WhoSheet from "../sheets/WhoSheet";
+import TinkeringSheet from "../sheets/TinkeringSheet";
+import ShippedSheet from "../sheets/ShippedSheet";
+import ResearchSheet from "../sheets/ResearchSheet";
+import RecordSheet from "../sheets/RecordSheet";
+import LiveSheet from "../sheets/LiveSheet";
+import type { Reading } from "../components/Readings";
+import ContactSheet from "../sheets/ContactSheet";
+const live = liveFigures();
+const writeups = (await getCollection("projects")).map((e) => e.id);
+const links = [
+  { label: "GitHub", text: "Guhan-SenSam", href: SITE.github },
+  { label: "LinkedIn", text: "guhan-sambandam", href: SITE.linkedin },
+  { label: "X", text: "GSensam", href: SITE.x },
+];
+const group = (n: number | null) => (n === null ? null : n.toLocaleString("en-US"));
+const readings: Reading[] = [
+  { label: dated("Contributions, year", live.githubAt), value: group(live.contributions) },
+  { label: datedAt("Public repos", live.githubAt), value: group(live.publicRepos) },
+  { label: dated("Hours, 7 days", live.wakatimeAt), value: live.hours7d === null ? null : live.hours7d.toFixed(1) },
+  { label: dated("Top language, all time", live.wakatimeAt), value: live.topLanguage },
+];
+---
+<Base page="home" title={SITE.title} description={SITE.description} canonical={SITE.url}>
+  <WhoSheet person={person} parts={partsFor("hero")} page="home" />
+  <TinkeringSheet projects={tinkering} writeups={writeups} github={SITE.github} />
+  <ShippedSheet units={shipped} writeups={writeups} />
+  <ResearchSheet items={research} />
+  <RecordSheet work={work} study={study} awards={awards} club={club} />
+  <LiveSheet live={live} readings={readings} />
+  <ContactSheet email={SITE.email} links={links} />
+</Base>

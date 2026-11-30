@@ -1,50 +1,31 @@
-# React + TypeScript + Vite
+# guhansensam.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Guhan SenSam's personal site, version 3: an illustrated parts list. It is an Astro static site. React (TSX) components render at build time and nothing hydrates in the browser; the whole site runs on one small inline script.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```sh
+npm ci              # install (Node 26.13 or newer)
+npm run dev         # dev server at http://127.0.0.1:4321
+npm run build       # type check, build into dist/, size budget; no network
+npm test            # type check, lint, build, tests, budget and hosting checks; no network, no browser
+npm run preview     # serve dist/ at http://127.0.0.1:4322 through the local Cloudflare runtime
+npm run release     # fetch live GitHub and WakaTime figures, then build
+npm run deploy      # release, then publish to Cloudflare
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Set `HOST=<address>` to serve on another interface, and `ALLOWED_HOST=<name>` if the dev server is reached by a host name.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Deploying
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+The site is hosted on Cloudflare Workers as static assets (`wrangler.jsonc`): every file in `dist/` is served as it is and no Worker code runs. `npm run deploy` fetches the live figures, builds and runs `wrangler deploy`; it needs a Cloudflare login (`npx wrangler login`). If the live-data fetch fails, the committed figures in `src/data/github.json` and `src/data/wakatime.json` are deployed. Nothing deploys by itself on a push.
+
+## Changing content
+
+- **A project's facts.** Name, line, year and language are in `src/data/tinkering.ts` and `src/data/shipped.ts`.
+- **A write-up.** `src/content/projects/<slug>.md`: front matter for `figure`, `specs`, `steps` and `site`, then Markdown. The slug must exist in one of the two data files, with `line` and `year`.
+- **Papers, patent, work history, awards.** `src/data/research.ts` and `src/data/record.ts`.
+- **A drawing.** Edit `tools/figures/<name>.py`, then run `npm run figures -- <name>`. Never edit `tools/figures/svg/` by hand; `npm test` fails when a committed SVG is stale.
+- **A parts list.** Edit `src/data/parts/<figure>.json`, then regenerate the drawing so its part ids match.
+
+More detail for developers is in [`docs/DEVELOPING.md`](docs/DEVELOPING.md).

@@ -1,0 +1,58 @@
+---
+import type { BaseProps } from "./Base.types";
+import InlineScript from "../components/InlineScript";
+import SvgDefs from "../components/SvgDefs";
+import Masthead from "../components/Masthead";
+import IndexTabs from "../components/IndexTabs";
+import BackCover from "../components/BackCover";
+import { SITE } from "../lib/site";
+import "../styles/fonts.css";
+import "../styles/tokens.css"; import "../styles/base.css"; import "../styles/masthead.css";
+import "../styles/sheet.css"; import "../styles/figure.css"; import "../styles/parts.css";
+import "../styles/data.css"; import "../styles/layout.css"; import "../styles/tabs.css"; import "../styles/cover.css";
+
+type Props = BaseProps;
+const { title, description, canonical, page, currentTab, ogImage = "/og.png" } = Astro.props;
+const image = SITE.url + ogImage;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  alternateName: SITE.fullName,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.github, SITE.linkedin, SITE.x],
+};
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#f4f2ec" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <InlineScript />
+    {page === "home" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the parts list</a>
+    <SvgDefs />
+    <Masthead page={page} />
+    <IndexTabs page={page} current={currentTab} />
+    <main id="main"><slot /></main>
+    <BackCover left="Guhan SenSam · Tampa, Florida" right="Drawn in SVG · rev. 2026" />
+  </body>
+</html>

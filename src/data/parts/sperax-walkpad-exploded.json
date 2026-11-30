@@ -1,0 +1,10 @@
+[
+  { "id": "1", "partNo": "SPX-01", "name": "Belt", "note": "Drawn into the deck by the motor", "qty": "1" },
+  { "id": "2", "partNo": "SPX-02", "name": "Deck board", "note": "Walking surface", "qty": "1" },
+  { "id": "3", "partNo": "SPX-03", "name": "Frame", "note": "Holds the motor and the board", "qty": "1" },
+  { "id": "4", "partNo": "SPX-04", "name": "Motor", "note": "Drives the belt", "qty": "1" },
+  { "id": "5", "partNo": "SPX-05", "name": "Controller", "note": "Bluetooth radio the app talks to", "qty": "1" },
+  { "id": "6", "partNo": "SPX-06", "name": "Hood and console", "note": "The pad's own console", "qty": "1" },
+  { "id": "7", "partNo": "SPX-07", "name": "Phone, sperax-walkpad", "note": "Start, stop, speed", "qty": "1" },
+  { "id": "8", "partNo": "SPX-08", "name": "Health Connect", "note": "Where the steps land", "qty": "1" }
+]

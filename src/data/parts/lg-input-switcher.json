@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "partNo": "LGS-01",
+    "name": "LG monitor",
+    "note": "Input switched over DDC/CI",
+    "qty": "1"
+  },
+  {
+    "id": "2",
+    "partNo": "LGS-02",
+    "name": "Plasma widget",
+    "note": "Switch by hand from the panel",
+    "qty": "1"
+  },
+  {
+    "id": "3",
+    "partNo": "LGS-03",
+    "name": "USB KVM",
+    "note": "Its hub leaving triggers the switch",
+    "qty": "1"
+  },
+  {
+    "id": "4",
+    "partNo": "LGS-04",
+    "name": "Two hosts",
+    "note": "Linux and a Mac or laptop",
+    "qty": "2"
+  },
+  {
+    "id": "5",
+    "partNo": "LGS-05",
+    "name": "Keyboard, mouse",
+    "note": "Move with the KVM",
+    "qty": "1"
+  },
+  {
+    "id": "6",
+    "partNo": "LGS-06",
+    "name": "DDC/CI over video",
+    "note": "Same HDMI or DisplayPort cable",
+    "qty": "1"
+  }
+]

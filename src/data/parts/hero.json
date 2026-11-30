@@ -1,0 +1,8 @@
+[
+  { "id": "1", "partNo": "GS-TNK-01", "name": "Tinkering", "note": "Main board · open-source projects", "qty": "12", "href": "#tinkering" },
+  { "id": "2", "partNo": "GS-SHP-02", "name": "Shipped work", "note": "Daughter board · product and client apps", "qty": "6", "href": "#shipped" },
+  { "id": "3", "partNo": "GS-RES-03", "name": "Papers and patent", "note": "Booklet · research record", "qty": "3", "href": "#research" },
+  { "id": "4", "partNo": "GS-REC-04", "name": "Record", "note": "Enclosure · work, study, awards", "qty": "8", "href": "#record" },
+  { "id": "5", "partNo": "GS-LIV-05", "name": "Live figures", "note": "Display · GitHub and WakaTime", "qty": "4", "href": "#live" },
+  { "id": "6", "partNo": "GS-COM-06", "name": "Contact", "note": "Radio · email and profiles", "qty": "4", "href": "#contact" }
+]

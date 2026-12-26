@@ -57,6 +57,9 @@
 }
 .js .fig.on .ld { animation: draw .45s ease-out calc(var(--d, 0s) + .25s) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+/* Once drawn, drop the dash pattern: dashed strokes are slow to repaint. */
+.js .fig.done .pt path:not(.fl):not(.ax):not(.dsh),
+.js .fig.done .ld { animation: none; stroke-dasharray: none; }
 .js .fig .fl, .js .fig .fk, .js .fig .dsh, .js .fig .axes, .js .fig .dot, .js .fig .lb, .js .fig .txt { opacity: 0; }
 .js .fig.on .fk { opacity: 1; transition: opacity .5s ease calc(var(--d, 0s) + .6s); }
 .js .fig.on .fl { opacity: 1; transition: opacity .9s ease calc(var(--d, 0s) + .8s), fill-opacity .18s; }

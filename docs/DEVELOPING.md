@@ -22,9 +22,10 @@ src/
 
 ## Rules the code relies on
 
-- **No client JavaScript framework.** No `client:*` directive, no `useState`, `useEffect` or event handler props; ESLint enforces it. Behaviour is CSS plus the one inline script in `Base.astro` (draw-in on scroll, current index tab).
+- **No client JavaScript framework.** No `client:*` directive, no `useState`, `useEffect` or event handler props; ESLint enforces it. Behaviour is CSS plus the one inline script in `Base.astro` (draw-in on scroll, current index tab, and the texture bake below).
 - **Dependencies point one way.** Pages import layouts, sheets, data and lib. Sheets import components and receive all content as props. Components never import data files.
 - **Drawings are generated.** Each drawing is an SVG built by `tools/figures/<name>.py` from `src/data/parts/<name>.json` and injected raw by the `Figure` component. A drawn part, its callout and its parts-list row share one id in `data-p`; ten static CSS rules in `figure.css` link them on hover and focus. The element with class `hl` is the scope of that link and must never contain another `hl`.
+- **Scroll cost.** The paper texture is procedural SVG noise, which is slow to repaint. After load the inline script draws each tile once into a canvas and swaps the `--grain` and `--tone` variables for the resulting bitmaps; without JavaScript the SVG stays. Six seconds after a figure starts drawing it gets class `done`, which removes the dash pattern the draw-in leaves on every stroke. The photo file is already black and white, so no CSS filter runs on it.
 - **Colours.** Ink, paper and one accent, all in `src/styles/tokens.css`. No other hue.
 - **Fonts.** Archivo and Overpass Mono, subset to Basic Latin by `npm run fonts` into `public/fonts/`. A character outside the subset falls back to a system font.
 - **Nothing loads from another origin** at run time. Live figures are fetched by `npm run release` into committed JSON; a plain build never uses the network. A missing figure renders as an em dash.
